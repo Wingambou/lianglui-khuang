@@ -58,8 +58,20 @@
       })();
     </script>
     <script type="module" crossorigin src="/lianglui-khuang/assets/index-yjvs82gT.js"></script>
-    <link rel="stylesheet" crossorigin href="/lianglui-khuang/assets/index-BKeypgYA.css">
-  <link rel="manifest" href="/lianglui-khuang/manifest.webmanifest"></head>
+    <link rel="stylesheet" crossorigin href="/lianglui-khuang/assets/index-BKeypgYA-christmas-day-contrast.css">
+  <link rel="manifest" href="/lianglui-khuang/manifest.webmanifest">
+    <!-- December seasonal icon: new iOS Home Screen installations may use it; existing installs can remain cached. -->
+    <script>
+      (function () {
+        var december = new Date().getMonth() === 11;
+        var icon = december ? '/lianglui-khuang/icons/christmas-app-logo.png' : '/lianglui-khuang/icons/icon-192.png';
+        var apple = document.querySelector('link[rel="apple-touch-icon"]');
+        var favicon = document.querySelector('link[rel="icon"]');
+        if (apple) apple.href = icon;
+        if (favicon) favicon.href = icon;
+      })();
+    </script>
+</head>
 
   <body>
     <div id="root"></div>
