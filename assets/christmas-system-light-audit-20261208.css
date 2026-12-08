@@ -1,0 +1,156 @@
+/* LIANGLUI KHUANG — Christmas system-light contrast audit, Dec 8 2026.
+   Web/PWA only. Scoped to Christmas + OS LIGHT: never change Christmas night,
+   other seasons, or native Android until the shared source build is updated. */
+@media (prefers-color-scheme: light) {
+  :root[data-season="christmas"][data-lighting="system"] {
+    color-scheme:light;
+    --color-background:#f2edd7;
+    --color-surface:#faf8ef;
+    --color-surface-raised:#fffdf7;
+    --color-surface-soft:#ebe7d8;
+    --color-text:#26392d;
+    --color-text-secondary:#4b5949;
+    --color-text-muted:#586a5b;
+    --color-border:#c8bea1;
+    --color-border-strong:#a99b7b;
+    --color-accent:#547254;
+    --color-accent-soft:#e5eadb;
+    --color-accent-text:#31533c;
+  }
+
+  /* Each route inherits explicit light variables; older Christmas rules sometimes
+     inject dark palette values locally even when system color scheme is light. */
+  :root[data-season="christmas"][data-lighting="system"] :is(
+    .collection-scroll,.collection-content,.category-list,.search-page,
+    .settings-page,.about-page,.lkc-page,.lkcopyright-page,.lk-reviews-page
+  ) {
+    --color-background:#f2edd7;
+    --color-surface:#faf8ef;
+    --color-surface-raised:#fffdf7;
+    --color-surface-soft:#ebe7d8;
+    --color-text:#26392d;
+    --color-text-secondary:#4b5949;
+    --color-text-muted:#586a5b;
+    --color-border:#c8bea1;
+    --color-accent-text:#31533c;
+    color:#26392d;
+  }
+
+  /* Song lists, Favourites, categories, and search results: retain readable
+     titles, song numbers, secondary English translation and highlighted matches. */
+  :root[data-season="christmas"][data-lighting="system"] :is(
+    .collection-scroll,.category-list,.search-page
+  ) .list li {
+    --color-text:#26392d;
+    --color-text-secondary:#4b5949;
+    --color-text-muted:#586a5b;
+    color:#26392d!important;
+    background-color:#fffdf7!important;
+    border-color:#d9d1bb!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] :is(
+    .collection-scroll,.category-list,.search-page
+  ) .list li :is(.title,.search-result-main,.search-match-text) {
+    color:#26392d!important;
+    -webkit-text-fill-color:#26392d!important;
+    opacity:1!important;
+    text-shadow:none!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] :is(
+    .collection-scroll,.category-list,.search-page
+  ) .list li :is(.translation,.id,.search-match-label) {
+    color:#4b5949!important;
+    -webkit-text-fill-color:#4b5949!important;
+    opacity:1!important;
+    text-shadow:none!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] :is(
+    .collection-scroll,.category-list,.search-page
+  ) :is(.list li:hover,.list li.search-result-selected) {
+    background-color:#ebe7d8!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .search-page :is(.search-summary,.search-match) {
+    color:#4b5949!important;
+    -webkit-text-fill-color:#4b5949!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .search-page mark.search-highlight {
+    color:#26392d!important;
+    -webkit-text-fill-color:#26392d!important;
+    background:#f3d990!important;
+  }
+
+  /* Categories use their own cards; keep those cards light as well. */
+  :root[data-season="christmas"][data-lighting="system"] .category-list :is(.category-group,.category-header,.category-songs) {
+    --color-text:#26392d;
+    --color-text-secondary:#4b5949;
+    --color-surface:#faf8ef;
+    color:#26392d!important;
+    border-color:#d9d1bb!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .category-list :is(.category-title,.category-intro h1) {
+    color:#26392d!important;
+    -webkit-text-fill-color:#26392d!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .category-list :is(.category-count,.category-intro p) {
+    color:#4b5949!important;
+    -webkit-text-fill-color:#4b5949!important;
+  }
+
+  /* Secondary pages: Settings, About, correction form, copyright, reviews. */
+  :root[data-season="christmas"][data-lighting="system"] :is(
+    .settings-page,.about-page,.lkc-page,.lkcopyright-page
+  ) :is(.settings-theme-card,.settings-reading-card,.settings-row,.lkc-card,.lkcopyright-card) {
+    --color-text:#26392d;
+    --color-text-secondary:#4b5949;
+    --color-surface:#faf8ef;
+    color:#26392d;
+    background-color:#faf8ef;
+    border-color:#c8bea1;
+  }
+  :root[data-season="christmas"][data-lighting="system"] :is(
+    .settings-page,.about-page,.lkc-page,.lkcopyright-page
+  ) :is(h1,h2,h3,h4,p,small,label,.settings-section-heading,.settings-eyebrow,.about-eyebrow,.settings-row-content,.lkc-header,.lkcopyright-header) {
+    color:#26392d;
+    -webkit-text-fill-color:#26392d;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .lk-reviews-page {
+    --bg-color:#f2edd7;
+    --text-color:#26392d;
+    --color-text:#26392d;
+    --color-text-secondary:#4b5949;
+    background-color:#f2edd7;
+    color:#26392d;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .home-drawer {
+    --color-text:#26392d;
+    --color-text-secondary:#4b5949;
+    --color-surface:#faf8ef;
+    color:#26392d;
+    background-color:#faf8ef;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .home-drawer :is(.home-menu-item,.home-drawer-brand,.home-drawer-footer,.home-menu-group) {
+    color:#26392d;
+  }
+
+  /* Reader: text contrasts with its light parchment even where earlier rules
+     attached dark system colors to .translation/.song-meta. No night-mode change. */
+  :root[data-season="christmas"][data-lighting="system"] .fullscreen-overlay:not(.reading-mode-active) .details {
+    --color-text:#30241d;
+    --color-text-secondary:#514536;
+    --color-accent-text:#56412b;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .fullscreen-overlay:not(.reading-mode-active) :is(
+    .translation,.detail-head>div:last-child,.lyrics,.lyrics-text
+  ) {
+    color:#30241d!important;
+    -webkit-text-fill-color:#30241d!important;
+    opacity:1!important;
+    text-shadow:none!important;
+  }
+  :root[data-season="christmas"][data-lighting="system"] .fullscreen-overlay:not(.reading-mode-active) .details .song-meta {
+    background:#f4e8c8!important;
+    color:#3d442e!important;
+    -webkit-text-fill-color:#3d442e!important;
+    border-color:#b89b5d!important;
+  }
+}
