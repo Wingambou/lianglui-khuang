@@ -1,0 +1,18 @@
+/* LIANGLUI KHUANG web-only: Christmas OS Light favourites/categories contrast, Dec 8 2026. Night and Android untouched. */
+@media (prefers-color-scheme: light) {
+  :root[data-season="christmas"][data-lighting="system"] .category-list{--color-background:#f2edd7;--color-surface:#faf8ef;--color-surface-raised:#fffdf7;--color-surface-soft:#ebe7d8;--color-text:#26392d;--color-text-secondary:#4b5949;--color-text-muted:#647264;--color-border:#d9d1bb;--color-border-strong:#bbae8d;--color-accent:#547254;--color-accent-soft:#e5eadb;--color-accent-text:#31533c;color:#26392d;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-intro{border-bottom-color:#d9d1bb;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-group{background:#faf8ef!important;border-color:#d9d1bb!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-group-open{border-color:#bbae8d!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-header{color:#26392d!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-header:hover{background:#ebe7d8!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-songs{background:linear-gradient(to bottom,#ebe7d8,#faf8ef)!important;border-top-color:#d9d1bb!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-songs .list li{--color-text:#26392d;--color-text-secondary:#4b5949;--color-text-muted:#647264;color:#26392d!important;background:#fffdf7!important;border-color:#d9d1bb!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-songs .list li:hover{background:#ebe7d8!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list :is(.category-intro h1,.category-title,.category-header-main,.category-songs .list .title){color:#26392d!important;-webkit-text-fill-color:#26392d!important;opacity:1!important;text-shadow:none!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list :is(.category-intro p,.category-count,.category-songs .list .translation){color:#4b5949!important;-webkit-text-fill-color:#4b5949!important;opacity:1!important;text-shadow:none!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list :is(.category-eyebrow,.category-chevron){color:#31533c!important;-webkit-text-fill-color:#31533c!important;opacity:1!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-chevron{background:#e5eadb!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-songs .list .id{color:#647264!important;-webkit-text-fill-color:#647264!important;opacity:1!important;}
+  :root[data-season="christmas"][data-lighting="system"] .category-list .category-songs .list .favourite{color:#31533c!important;background:#e5eadb!important;}
+}
